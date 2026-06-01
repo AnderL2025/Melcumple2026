@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Melanie - Obra Maestra</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+</head>
+<body>
+
+    <div id="webgl-container"></div>
+
+    <div class="silhouette-container">
+        <svg id="couple-silhouette" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+            <defs>
+                <linearGradient id="silhouette-shading" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#000000" />
+                    <stop offset="100%" stop-color="#080312" />
+                </linearGradient>
+            </defs>
+            <path d="M 35 100 C 35 85, 40 75, 43 70 C 40 68, 38 62, 41 55 C 43 50, 46 48, 45 44 C 43 42, 40 43, 39 39 C 38 35, 42 30, 46 32 C 49 25, 53 28, 55 33 C 54 36, 52 38, 52 41 C 53 44, 56 43, 56 46 C 54 49, 50 51, 52 56 C 55 62, 51 69, 48 71 C 52 76, 60 85, 62 100 Z" fill="url(#silhouette-shading)"/>
+            <path d="M 65 100 C 63 88, 58 80, 55 74 C 58 72, 60 65, 57 58 C 55 53, 51 52, 52 47 C 54 45, 57 46, 57 41 C 57 36, 52 32, 49 34 C 47 27, 43 29, 42 35 C 43 38, 45 39, 45 42 C 43 45, 41 45, 41 48 C 43 51, 47 52, 46 57 C 43 63, 47 70, 50 72 C 46 78, 39 88, 37 100 Z" fill="url(#silhouette-shading)"/>
+        </svg>
+    </div>
+
+    <main id="ui-layer">
+        <section id="intro-screen" class="screen-view">
+            <div class="glass-card">
+                <h1 class="glow-title">Amor</h1>
+                <p class="subtitle">Algo especial para ti. Sube el volumen antes de comenzar.</p>
+                <button id="start-btn" class="action-btn">INICIAR EXPERIENCIA</button>
+            </div>
+        </section>
+
+        <section id="story-screen" class="screen-view hidden-view">
+            <div class="dialog-wrapper">
+                <div class="glass-card story-card">
+                    <p id="dialog-text">Cargando la secuencia de audio...</p>
+                    <div class="progress-track">
+                        <div id="progress-fill"></div>
+                    </div>
+                    <button id="skip-btn" class="action-btn outline">Continuar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="finale-screen" class="screen-view hidden-view">
+            <h1 class="glow-title massive">¡Felices 21, mi vida!</h1>
+        </section>
+    </main>
+
+    <script src="js/Engine3D.js"></script>
+    <script src="js/UIController.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
